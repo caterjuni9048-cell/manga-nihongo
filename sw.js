@@ -1,10 +1,15 @@
-const C='manga-nihongo-v4';
+// 앱 파일 보관소: 인터넷이 되면 매번 서버에 새 버전이 있는지 확인(no-cache)하고, 안 되면 보관본을 쓴다.
+const C='manga-nihongo-v5';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)));self.skipWaiting()});
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).catch(()=>{}));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
-  const put=res=>{if(res.ok&&(new URL(r.url).origin===location.origin||/fonts\.(googleapis|gstatic)\.com/.test(r.url))){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res};
-  if(r.mode==='navigate'){e.respondWith(fetch(r.url,{cache:'no-cache'}).then(put).catch(()=>caches.match(r).then(x=>x||caches.match('./index.html'))));return}
-  e.respondWith(caches.match(r).then(x=>x||fetch(r).then(put)));
+  const u=new URL(r.url);
+  if(u.pathname.endsWith('version.json'))return; // 버전 확인은 항상 서버로
+  const own=u.origin===location.origin, font=/fonts\.(googleapis|gstatic)\.com/.test(u.host);
+  if(!own&&!font)return;
+  if(font){e.respondWith(caches.match(r).then(x=>x||fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res})));return}
+  e.respondWith(fetch(r.url,{cache:'no-cache'}).then(res=>{if(res.ok&&res.status===200){const cp=res.clone();caches.open(C).then(c=>c.put(r.mode==='navigate'?'./index.html':r,cp))}return res})
+    .catch(()=>caches.match(r,{ignoreSearch:true}).then(x=>x||(r.mode==='navigate'?caches.match('./index.html'):Response.error()))));
 });

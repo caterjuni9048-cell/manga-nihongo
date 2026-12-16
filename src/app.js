@@ -1,4 +1,6 @@
 {
+const APP_VER='/*VER*/',APP_DATE='/*DATE*/';
+const UPD={msg:'',ready:null};
 // ===== 기본 도구 =====
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -151,10 +153,11 @@ function layoutBubbles(){
 addEventListener('resize',()=>{clearTimeout(window.__lb);window.__lb=setTimeout(layoutBubbles,150)});
 try{document.fonts&&document.fonts.ready.then(layoutBubbles)}catch(e){}
 function render(){
+  const ub=UPD.ready?`<div class="banner" style="margin:0"><span style="flex:1">새 버전 ${esc(UPD.ready.ver)}이 있어요. 기록은 그대로 남아요.</span><button class="btn sm" data-a="doUpdate">지금 업데이트</button></div>`:'';
   document.body.classList.toggle('nofuri',!S.set.furi);
   nav();hdr();
   const m=$('#main');
-  m.innerHTML=sub?SUB[sub.v](sub):VIEW[tab]();
+  m.innerHTML=ub+(sub?SUB[sub.v](sub):VIEW[tab]());
   if(sub&&sub.after)sub.after();
   if(sub&&sub.v==='reader')layoutBubbles();
 }
@@ -218,6 +221,7 @@ stats(){
    <p class="mut">기기 간 동기화: ${esc(syncState)}</p>
   </div>
   <h3>백업</h3><div class="card"><p class="mut">기록을 글자로 복사해 두었다가 붙여 넣어 되살릴 수 있어요.</p><div class="row"><button class="btn sec sm" data-a="copyBackup">백업 복사</button><button class="btn sec sm" data-a="showRestore">되살리기</button></div><div id="restoreBox"></div></div>
+  <h3>버전</h3><div class="card"><p><b>만화로 일본어 ${APP_VER}</b> · ${APP_DATE}</p><p class="mut">새 버전은 앱을 열 때 자동으로 받아요. 공부 중이면 위에 '지금 업데이트' 버튼이 떠요.</p>${canUpd()?'<button class="btn sec sm" data-a="checkUpd">업데이트 확인</button>':''}${UPD.msg?`<p class="mut">${esc(UPD.msg)}</p>`:''}</div>
   <h3>정보·출처</h3><div class="card mut"><p>만화·그림·대본·한국어 뜻은 이 앱을 위해 새로 만든 것입니다.</p><p>발음은 기기에 들어 있는 음성(Web Speech API)을 씁니다.</p><p>추천 만화: Pepper&amp;Carrot (David Revoy, CC BY 4.0), ブラックジャックによろしく (佐藤秀峰, 2차 이용 자유).</p></div>`;
 }
 };
@@ -306,6 +310,8 @@ function startQuiz(title,items,again,done){go({v:'quiz',title,items,i:0,ok:0,wro
 
 // ===== 버튼 동작 =====
 const A={
+  doUpdate(){applyUpdate()},
+  checkUpd(){checkUpdate(true)},
   async install(){if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;render()},
   tab(d){A.closeSheet();setTab(d.t)},
   back(){if(sub&&sub.ret&&sub.ret.sub){const r=sub.ret.sub;r.fin=0;sub=r;render();scrollTo(0,0)}else back()},
@@ -397,7 +403,36 @@ const h0=location.hash.slice(1);if(TABS.some(t=>t[0]===h0))tab=h0;
 render();
 startSync();
 // 따로 호스팅할 때만 오프라인 설치(서비스 워커) 사용
-try{if('serviceWorker' in navigator&&!inFrame&&!/claude/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+// ===== 자동 업데이트 =====
+// 열 때·다시 돌아올 때·30분마다 서버의 version.json을 확인 → 새 버전이면 받아서 적용(공부 중이면 끝난 뒤 버튼으로)
+const canUpd=()=>!inFrame&&/^https:|^http:\/\/localhost/.test(location.href)&&!/claude/.test(location.host);
+let swReg=null;
+function applyUpdate(){try{sessionStorage.setItem('mn.updated',APP_VER)}catch(e){}location.reload()}
+function idle(){return !sub&&!$('#sheet').classList.contains('open')}
+async function checkUpdate(manual){
+  if(!canUpd()){if(manual)toast('이 화면에서는 업데이트 확인을 할 수 없어요');return}
+  try{
+    if(swReg)swReg.update().catch(()=>{});
+    const v=await fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());
+    if(v&&v.ver&&v.ver!==APP_VER){
+      UPD.ready=v;
+      if(idle()&&!manual){applyUpdate();return}
+      UPD.msg=`새 버전 ${v.ver}이 있어요`;
+      if(manual)applyUpdate();else render();
+    }else if(manual){UPD.msg='이미 최신 버전이에요 ('+APP_VER+')';render();toast(UPD.msg)}
+  }catch(e){if(manual)toast('인터넷 연결을 확인하고 다시 눌러 주세요')}
+}
+if(canUpd()){
+  try{
+    if('serviceWorker' in navigator){
+      navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{swReg=r}).catch(()=>{});
+    }
+  }catch(e){}
+  setTimeout(()=>checkUpdate(false),1500);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate(false)});
+  setInterval(()=>{if(document.visibilityState==='visible')checkUpdate(false)},30*60*1000);
+  try{const u=sessionStorage.getItem('mn.updated');if(u){sessionStorage.removeItem('mn.updated');setTimeout(()=>toast('새 버전 '+APP_VER+'으로 업데이트됐어요'),600)}}catch(e){}
+}
 // 시험용으로 내부 상태 노출
 window.__app={get S(){return S},A,render,W,EPS};
 }
