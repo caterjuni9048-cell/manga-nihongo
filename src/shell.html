@@ -114,6 +114,19 @@ textarea{min-height:90px}
 a{color:var(--blue)}
 .banner{background:var(--blue);color:#fff;border-radius:14px;padding:12px 14px;margin:0 0 12px;display:flex;gap:10px;align-items:center;font-weight:700}
 .banner .btn{background:#fff;color:#16161a;min-height:40px}
+
+.pcpage{position:relative;margin:0 0 10px;border:3px solid #16161a;border-radius:6px;overflow:hidden;background:#fff}
+.pcpage img{display:block;width:100%;height:auto}
+.hot{position:absolute;border-radius:14px;border:3px dashed transparent}
+.showhot .hot{border-color:rgba(232,37,58,.75);background:rgba(255,210,63,.12)}
+.hot.read{border-color:transparent;background:none}
+.showhot .hot.read{border-color:rgba(31,174,91,.7);background:none}
+.hot.play{border-color:var(--blue)!important;border-style:solid!important;background:rgba(47,107,255,.15)!important}
+.kocap{display:none;font-size:14px;color:var(--mut);margin:-4px 0 14px;padding:0;list-style:none}
+.showko .kocap{display:block}
+.kocap li{padding:2px 0}
+.credit{font-size:13px;color:var(--mut);border-top:1px solid var(--soft);padding-top:8px;margin-top:12px}
+.ep .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -126,6 +139,10 @@ a{color:var(--blue)}
 <div class="toast" id="toast" role="status"></div>
 <script>
 /*DATA*/
+</script>
+<script>
+/*PC*/
+EPS.push(...PCEP);
 </script>
 <script>
 /*ART*/

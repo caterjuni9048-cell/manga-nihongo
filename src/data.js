@@ -163,10 +163,10 @@ const W = {
  ne:['ね','ね','~네, ~지? (맞장구)','조사'],
  yo:['よ','よ','~야, ~요 (알려 줄 때)','조사']
 };
-const CATS = ['인사','사람','숫자','음식','장소','시간','동사','형용사','표현','조사'];
+const CATS = ['인사','사람','숫자','음식','장소','시간','동사','형용사','표현','조사','소리'];
 
 // 오리지널 만화. 캐릭터: mina(미나), pon(말하는 고양이 퐁), clerk(점원), granny(할머니), staff(역무원), ken(켄)
-const NAMES = {mina:'ミナ 미나',pon:'ポン 퐁',clerk:'店員 점원',granny:'おばあさん 할머니',staff:'駅員 역무원',ken:'ケン 켄'};
+const NAMES = {pepper:'ペッパー 페퍼',saffron:'サフラン 사프란',shop:'店主 가게 주인',narr:'글 상자',sfx:'소리 흉내말',mina:'ミナ 미나',pon:'ポン 퐁',clerk:'店員 점원',granny:'おばあさん 할머니',staff:'駅員 역무원',ken:'ケン 켄'};
 const EPS = [
  {id:'e1',lv:1,title:'はじめまして',ko:'처음 만나는 날',panels:[
   {bg:'park',c:[['mina',130,'happy'],['pon',290,'normal']],b:[
@@ -254,7 +254,7 @@ const EPS = [
 W.densha=['{電車|でんしゃ}','でんしゃ','전철, 전차','장소'];
 
 const MORE = [
- {t:'Pepper&Carrot 일본어판',d:'마녀 페퍼와 고양이 캐럿의 짧은 판타지 만화. 초급~중급. David Revoy 작, CC BY 4.0.',u:'https://www.peppercarrot.com/ja/webcomics/peppercarrot.html',lv:3},
+ {t:'Pepper&Carrot 일본어판 4화부터',d:'1~3화는 이 앱에 들어 있어요. 4화부터는 공식 사이트에서 읽을 수 있어요. David Revoy 작, CC BY 4.0.',u:'https://www.peppercarrot.com/ja/webcomics/peppercarrot.html',lv:3},
  {t:'ブラックジャックによろしく',d:'의사 이야기. 의료 용어가 많아 중급 이상. 佐藤秀峰 작, 2차 이용 자유. 지금 받을 수 있는 주소는 미확인.',u:'',lv:4}
 ];
 

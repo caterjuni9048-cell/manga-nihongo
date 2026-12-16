@@ -102,7 +102,7 @@ function nextStep(){
 let voices=[],warned=0;
 function loadVoices(){try{voices=speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang))}catch(e){}}
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
-const PITCH={pon:1.6,ken:.85,granny:1.1,staff:.8,clerk:1.1,mina:1.2};
+const PITCH={pepper:1.25,saffron:1.1,shop:.75,narr:1,sfx:1.1,pon:1.6,ken:.85,granny:1.1,staff:.8,clerk:1.1,mina:1.2};
 function speak(t,who,slow,onend){
   try{
     if(!('speechSynthesis' in window)){toast('이 화면에서는 음성을 쓸 수 없어요');onend&&onend();return}
@@ -135,7 +135,7 @@ function installCard(full){
 // ===== 화면 =====
 let tab='home',sub=null; // sub: {v:'kana'|'kq'|'cat'|'quiz'|'reader'|'review', ...}
 function setTab(t){tab=t;sub=null;if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);render();scrollTo(0,0)}
-function go(s){sub=s;render();scrollTo(0,0)}
+function go(s){try{A.closeSheet()}catch(e){}sub=s;render();scrollTo(0,0)}
 function back(){sub=null;render();scrollTo(0,0)}
 function nav(){$('#tabs').innerHTML=TABS.map(([k,n])=>`<a href="#${k}" data-a="tab" data-t="${k}" ${k===tab?'aria-current="page"':''}>${ICON[k]}${n}</a>`).join('')}
 function layoutBubbles(){
@@ -168,6 +168,7 @@ function wordRow(id,opt={}){
   return `<li><div class="w"><div class="jp">${ruby(w[0])}</div><div class="ko">${esc(w[1])} · ${esc(w[2])}</div></div>${spkBtn(w[1])}${opt.del?`<button class="ib" data-a="delWord" data-id="${id}" aria-label="삭제">${ICON.del}</button>`:`<button class="ib ${inDeck?'on':''}" data-a="addWord" data-id="${id}" aria-label="${inDeck?'단어장에 있음':'단어장에 넣기'}">${inDeck?ICON.check:ICON.plus}</button>`}</li>`;
 }
 
+function epCard(e){const st=S.eps[e.id]||{};return `<button class="card ep" data-a="openEp" data-id="${e.id}"><div class="th">${e.kind==='pc'?`<img src="${e.panels[1].img}" alt="" loading="lazy">`:drawPanel(e.panels[0])}</div><div class="tx"><span class="lv">Lv${e.lv}</span>${st.done?`<span class="done">다 읽음${st.best!=null?' · 퀴즈 '+st.best+'점':''}</span>`:''}<b class="jp">${ruby(e.title)}</b><span class="mut">${esc(e.ko)} · 새 단어 ${epNew(e).length}개</span></div></button>`}
 const VIEW={
 home(){
   const d=day(),g=S.set.goal,pct=Math.min(100,Math.round(d.xp/g*100));
@@ -190,7 +191,9 @@ learn(){
 },
 manga(){
   return `<h2>만화</h2><p class="mut">말풍선을 누르면 읽는 법·뜻·발음이 나와요. 이 앱을 위해 새로 만든 4컷 만화예요.</p>
-  ${EPS.map(e=>{const st=S.eps[e.id]||{};return `<button class="card ep" data-a="openEp" data-id="${e.id}"><div class="th">${drawPanel(e.panels[0])}</div><div class="tx"><span class="lv">Lv${e.lv}</span>${st.done?`<span class="done">다 읽음${st.best!=null?' · 퀴즈 '+st.best+'점':''}</span>`:''}<b class="jp">${ruby(e.title)}</b><span class="mut">${esc(e.ko)} · 새 단어 ${epNew(e).length}개</span></div></button>`}).join('')}
+  ${EPS.filter(e=>e.kind!=='pc').map(epCard).join('')}
+  <h3>진짜 만화: Pepper&amp;Carrot 일본어판</h3><p class="mut">프랑스 작가 David Revoy의 만화를 일본어로 옮긴 판이에요. 말풍선을 누르면 풀이가 나와요.</p>
+  ${EPS.filter(e=>e.kind==='pc').map(epCard).join('')}
   <h3>다음 단계: 바깥 만화</h3>${MORE.map(x=>`<div class="card"><b>${esc(x.t)}</b><p class="mut">${esc(x.d)}</p>${x.u?`<a href="${x.u}" target="_blank" rel="noopener">읽으러 가기</a>`:''}</div>`).join('')}`;
 },
 words(){
@@ -222,11 +225,22 @@ stats(){
   </div>
   <h3>백업</h3><div class="card"><p class="mut">기록을 글자로 복사해 두었다가 붙여 넣어 되살릴 수 있어요.</p><div class="row"><button class="btn sec sm" data-a="copyBackup">백업 복사</button><button class="btn sec sm" data-a="showRestore">되살리기</button></div><div id="restoreBox"></div></div>
   <h3>버전</h3><div class="card"><p><b>만화로 일본어 ${APP_VER}</b> · ${APP_DATE}</p><p class="mut">새 버전은 앱을 열 때 자동으로 받아요. 공부 중이면 위에 '지금 업데이트' 버튼이 떠요.</p>${canUpd()?'<button class="btn sec sm" data-a="checkUpd">업데이트 확인</button>':''}${UPD.msg?`<p class="mut">${esc(UPD.msg)}</p>`:''}</div>
-  <h3>정보·출처</h3><div class="card mut"><p>만화·그림·대본·한국어 뜻은 이 앱을 위해 새로 만든 것입니다.</p><p>발음은 기기에 들어 있는 음성(Web Speech API)을 씁니다.</p><p>추천 만화: Pepper&amp;Carrot (David Revoy, CC BY 4.0), ブラックジャックによろしく (佐藤秀峰, 2차 이용 자유).</p></div>`;
+  <h3>정보·출처</h3><div class="card mut"><p>만화·그림·대본·한국어 뜻은 이 앱을 위해 새로 만든 것입니다.</p><p>발음은 기기에 들어 있는 음성(Web Speech API)을 씁니다.</p><p>Pepper&amp;Carrot 일본어판 1~3화: David Revoy 작, CC BY 4.0, 일본어 번역 Pepper&amp;Carrot 번역 참여자(3화 guruguru). 이 앱에서 크기를 줄이고 풀이를 더함.</p><p>추천 만화: Pepper&amp;Carrot (David Revoy, CC BY 4.0), ブラックジャックによろしく (佐藤秀峰, 2차 이용 자유).</p></div>`;
 }
 };
 
 // ===== 하위 화면 =====
+function pcReader(e,read){
+  const html=e.panels.map((p,pi)=>`<div class="pcpage" style="aspect-ratio:${p.ar}"><img src="${p.img}" alt="" ${pi>1?'loading="lazy"':''}>${p.b.map((l,bi)=>`<button class="hot ${read.has(pi+'.'+bi)?'read':''}" style="left:${l.x}%;top:${l.y}%;width:${l.bw}%;height:${l.bh}%" data-a="line" data-p="${pi}" data-b="${bi}" id="b${pi}_${bi}" aria-label="${esc(plain(l.t))}"></button>`).join('')}</div>${p.b.length?`<ul class="kocap">${p.b.map(l=>`<li>${esc(l.ko)}</li>`).join('')}</ul>`:''}`).join('');
+  const total=e.panels.reduce((a,p)=>a+p.b.length,0);
+  return `<div class="reader-top"><div class="row" style="justify-content:space-between">${backBtn('목록')}<div class="chips"><button class="chip" aria-pressed="${S.set.hot!==false}" data-a="tHot">말풍선 표시</button><button class="chip" aria-pressed="${S.set.ko}" data-a="tKo">한국어</button><button class="chip" data-a="playAll">전체 듣기</button></div></div></div>
+  <h2 class="jp">${ruby(e.title)} <span class="mut" style="font-size:16px">${esc(e.ko)}</span></h2>
+  <p class="mut">점선 칸(말풍선·소리 글자)을 누르면 읽는 법·뜻·발음이 나와요. 다 본 칸은 초록색이 돼요.</p>
+  <div class="${S.set.ko?'showko':''} ${S.set.hot!==false?'showhot':''}">${html}</div>
+  <p class="mut" id="readCnt">읽은 말풍선 ${read.size} / ${total}</p>
+  <div class="row"><button class="btn" data-a="epQuiz" data-id="${e.id}">다 읽었어요 → 확인 퀴즈</button><button class="btn sec" data-a="epAddAll" data-id="${e.id}">새 단어 모두 저장</button></div>
+  <p class="credit">그림·일본어 대사: <a href="https://www.peppercarrot.com" target="_blank" rel="noopener">Pepper&amp;Carrot</a> by David Revoy, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. 일본어 번역: Pepper&amp;Carrot 번역 참여자${e.id==='pc3'?' (guruguru)':''}, 2017년 공식 번역 저장소판. 이 앱에서 그림 크기를 줄이고 누르는 칸과 풀이를 더했어요.</p>`;
+}
 const SUB={
 kana(s){
   const src=s.k==='d'?DAKU:HIRA;const conv=x=>s.k==='k'?KATA(x):x;
@@ -244,6 +258,7 @@ cat(s){
 reader(s){
   const e=EPS.find(x=>x.id===s.id);const st=S.eps[e.id]||{};const read=new Set(st.read||[]);
   let n=0;
+  if(e.kind==='pc')return pcReader(e,read);
   const html=e.panels.map((p,pi)=>`<div class="panel">${drawPanel(p)}${p.b.map((l,bi)=>{const key=pi+'.'+bi;const r=l.x>=40;return `<button class="bub ${r?'r':''} ${read.has(key)?'read':''}" style="${r?'right:'+Math.max(2,100-l.x-50)+'%':'left:'+l.x+'%'};top:${l.y}%" data-a="line" data-p="${pi}" data-b="${bi}" id="b${pi}_${bi}"><span class="jp">${ruby(l.t)}</span><span class="sub">${esc(l.ko)}</span></button>`}).join('')}</div>`).join('');
   return `<div class="reader-top"><div class="row" style="justify-content:space-between">${backBtn('목록')}<div class="chips"><button class="chip" aria-pressed="${S.set.furi}" data-a="tFuri">후리가나</button><button class="chip" aria-pressed="${S.set.ko}" data-a="tKo">한국어</button><button class="chip" data-a="playAll">전체 듣기</button></div></div></div>
   <h2 class="jp">${ruby(e.title)} <span class="mut" style="font-size:16px">${esc(e.ko)}</span></h2>
@@ -331,6 +346,7 @@ const A={
   deckListen(){startQuiz('듣기 퀴즈',wordItems(Object.keys(S.deck).filter(k=>W[k]),'listen'),A.deckListen)},
   tFuri(){S.set.furi=!S.set.furi;save();render()},
   tKo(){S.set.ko=!S.set.ko;save();render()},
+  tHot(){S.set.hot=S.set.hot===false;save();render()},
   line(d){openLine(sub.id,+d.p,+d.b)},
   playAll(){
     const e=EPS.find(x=>x.id===sub.id);const q=[];e.panels.forEach((p,pi)=>p.b.forEach((l,bi)=>q.push([pi,bi,l])));
