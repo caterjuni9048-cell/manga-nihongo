@@ -631,7 +631,7 @@ function drawPanel(p){
 </script>
 <script>
 {
-const APP_VER='v5',APP_DATE='2026-12-16';
+const APP_VER='v6',APP_DATE='2026-12-16';
 const UPD={msg:'',ready:null};
 // ===== 기본 도구 =====
 const $=s=>document.querySelector(s);
@@ -1037,7 +1037,7 @@ startSync();
 // 따로 호스팅할 때만 오프라인 설치(서비스 워커) 사용
 // ===== 자동 업데이트 =====
 // 열 때·다시 돌아올 때·30분마다 서버의 version.json을 확인 → 새 버전이면 받아서 적용(공부 중이면 끝난 뒤 버튼으로)
-const canUpd=()=>!inFrame&&/^https:|^http:\/\/localhost/.test(location.href)&&!/claude/.test(location.host);
+function canUpd(){return !inFrame&&/^https:|^http:\/\/localhost/.test(location.href)&&!/claude/.test(location.host);}
 let swReg=null;
 function applyUpdate(){try{sessionStorage.setItem('mn.updated',APP_VER)}catch(e){}location.reload()}
 function idle(){return !sub&&!$('#sheet').classList.contains('open')}
