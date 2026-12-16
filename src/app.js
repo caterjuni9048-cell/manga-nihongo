@@ -136,12 +136,27 @@ function setTab(t){tab=t;sub=null;if(location.hash!=='#'+t)history.replaceState(
 function go(s){sub=s;render();scrollTo(0,0)}
 function back(){sub=null;render();scrollTo(0,0)}
 function nav(){$('#tabs').innerHTML=TABS.map(([k,n])=>`<a href="#${k}" data-a="tab" data-t="${k}" ${k===tab?'aria-current="page"':''}>${ICON[k]}${n}</a>`).join('')}
+function layoutBubbles(){
+  document.querySelectorAll('.panel').forEach(pn=>{
+    const bs=[...pn.querySelectorAll('.bub')];bs.forEach(b=>b.style.marginTop='');
+    const P=pn.getBoundingClientRect();
+    for(let i=1;i<bs.length;i++){
+      const c=bs[i].getBoundingClientRect();
+      for(let j=0;j<i;j++){const a=bs[j].getBoundingClientRect();
+        const ix=Math.min(a.right,c.right)-Math.max(a.left,c.left),iy=Math.min(a.bottom,c.bottom)-Math.max(a.top,c.top);
+        if(ix>0&&iy>-4){bs[i].style.marginTop=(a.bottom-c.top+8)+'px'}}
+    }
+  });
+}
+addEventListener('resize',()=>{clearTimeout(window.__lb);window.__lb=setTimeout(layoutBubbles,150)});
+try{document.fonts&&document.fonts.ready.then(layoutBubbles)}catch(e){}
 function render(){
   document.body.classList.toggle('nofuri',!S.set.furi);
   nav();hdr();
   const m=$('#main');
   m.innerHTML=sub?SUB[sub.v](sub):VIEW[tab]();
   if(sub&&sub.after)sub.after();
+  if(sub&&sub.v==='reader')layoutBubbles();
 }
 const backBtn=(t='뒤로')=>`<button class="btn sec sm" data-a="back">← ${t}</button>`;
 const spkBtn=(t,who='',slow='')=>`<button class="ib" data-a="say" data-t="${esc(t)}" data-who="${who}" data-slow="${slow}" aria-label="듣기">${ICON.spk}</button>`;

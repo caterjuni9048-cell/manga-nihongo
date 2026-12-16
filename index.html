@@ -66,7 +66,7 @@ p{margin:6px 0}
 .ib.on{background:var(--red);color:#fff;border-color:var(--red)}
 .panel{position:relative;aspect-ratio:400/340;border:4px solid #16161a;border-radius:6px;overflow:hidden;margin:0 0 14px;background:#fff}
 .panel svg{position:absolute;inset:0;width:100%;height:100%}
-.bub{position:absolute;max-width:50%;background:#fff;color:#16161a;border:3px solid #16161a;border-radius:20px;padding:6px 11px;font-size:clamp(14px,4.2vw,19px);line-height:1.6;font-weight:800;text-align:left;box-shadow:2px 2px 0 rgba(0,0,0,.2)}
+.bub{position:absolute;max-width:50%;background:#fff;color:#16161a;border:3px solid #16161a;border-radius:20px;padding:6px 11px;font-size:clamp(13px,3.9vw,19px);line-height:1.55;font-weight:800;text-align:left;box-shadow:2px 2px 0 rgba(0,0,0,.2)}
 .bub::after{content:"";position:absolute;bottom:-12px;left:22px;border:9px solid transparent;border-top:12px solid #16161a;border-bottom:0}
 .bub.r::after{left:auto;right:22px}
 .bub .sub{display:none;font:600 12px/1.35 "Noto Sans KR",sans-serif;color:#444;margin-top:2px}
@@ -385,6 +385,165 @@ const MORE = [
  {t:'ブラックジャックによろしく',d:'의사 이야기. 의료 용어가 많아 중급 이상. 佐藤秀峰 작, 2차 이용 자유. 지금 받을 수 있는 주소는 미확인.',u:'',lv:4}
 ];
 
+// ===== 추가 만화 (Lv3~5) =====
+Object.assign(W,{
+ a_:['あっ','あっ','앗(깜짝 놀람·생각남)','표현'],
+ shukudai:['{宿題|しゅくだい}','しゅくだい','숙제','표현'],
+ shita:['した','した','했다 (する의 과거)','동사'],
+ wasureta:['{忘|わす}れた','わすれた','잊어버렸다 (忘れる의 과거)','동사'],
+ nooto:['ノート','のーと','노트, 공책','표현'],
+ mitemoii:['{見|み}てもいい','みてもいい','봐도 된다','동사'],
+ dame:['だめ','だめ','안 돼','표현'],
+ tetsudaouka:['{手伝|てつだ}おうか','てつだおうか','도와줄까?','동사'],
+ niha:['には','には','~에게는','조사'],
+ muri:['むり','むり','무리, 불가능','표현'],
+ ame:['{雨|あめ}','あめ','비','시간'],
+ kirai:['きらい','きらい','싫어함','형용사'],
+ kasa:['かさ','かさ','우산','표현'],
+ nai:['ない','ない','없다','동사'],
+ tsukatte:['{使|つか}って','つかって','써 (使う 쓰다)','동사'],
+ demo:['でも','でも','그런데, 하지만','표현'],
+ daijoubu:['{大丈夫|だいじょうぶ}','だいじょうぶ','괜찮다','형용사'],
+ hashiru:['{走|はし}る','はしる','달리다','동사'],
+ kara:['から','から','~니까, ~때문에','조사'],
+ kakkoii:['かっこいい','かっこいい','멋있다','형용사'],
+ nanika:['{何|なに}か','なにか','뭔가','표현'],
+ osagashi:['お{探|さが}し','おさがし','찾으심(손님에게 정중히)','표현'],
+ tiishatsu:['Tシャツ','てぃーしゃつ','티셔츠','표현'],
+ sagashiteimasu:['{探|さが}しています','さがしています','찾고 있어요','동사'],
+ kochira:['こちら','こちら','이쪽, 이것(정중)','표현'],
+ ikaga:['いかが','いかが','어떠세요(정중)','표현'],
+ kawaii:['かわいい','かわいい','귀엽다','형용사'],
+ chotto:['ちょっと','ちょっと','조금, 좀','표현'],
+ saizu:['サイズ','さいず','사이즈','표현'],
+ arimasu:['あります','あります','있습니다','동사'],
+ kitemitemoii:['{着|き}てみてもいい','きてみてもいい','입어 봐도 된다','동사'],
+ nishimasu:['にします','にします','~로 하겠습니다(고를 때)','표현'],
+ atama:['{頭|あたま}','あたま','머리','사람'],
+ itai:['{痛|いた}い','いたい','아프다','형용사'],
+ netsu:['{熱|ねつ}','ねつ','열','표현'],
+ yasumu:['{休|やす}む','やすむ','쉬다','동사'],
+ kusuri:['{薬|くすり}','くすり','약','표현'],
+ nonde:['{飲|の}んで','のんで','먹고/마시고 (飲む의 て형)','동사'],
+ nete:['{寝|ね}て','ねて','자 (寝る 자다)','동사'],
+ yasashii:['やさしい','やさしい','다정하다, 쉽다','형용사'],
+ naottara:['{治|なお}ったら','なおったら','나으면','동사'],
+ oyatsu:['おやつ','おやつ','간식','음식'],
+ yukata:['{浴衣|ゆかた}','ゆかた','유카타(여름 전통 옷)','표현'],
+ niatteru:['{似合|にあ}ってる','にあってる','어울린다','동사'],
+ kingyosukui:['{金魚|きんぎょ}すくい','きんぎょすくい','금붕어 건지기(축제 놀이)','표현'],
+ yaritai:['やりたい','やりたい','하고 싶다','동사'],
+ yattara:['やったら','やったら','하면','동사'],
+ tabechau:['{食|た}べちゃう','たべちゃう','먹어 버린다','동사'],
+ desho:['でしょ','でしょ','~잖아, ~지?','표현'],
+ waa:['わあ','わあ','와(감탄)','표현'],
+ hanabi:['{花火|はなび}','はなび','불꽃놀이','표현'],
+ kirei:['きれい','きれい','예쁘다, 깨끗하다','형용사'],
+ rainen:['{来年|らいねん}','らいねん','내년','시간'],
+ koyou:['{来|こ}よう','こよう','오자','동사'],
+ takoyaki:['たこ{焼|や}き','たこやき','다코야키','음식'],
+ mou:['もう','もう','더, 벌써','표현'],
+ kattemoii:['{買|か}ってもいい','かってもいい','사도 된다','동사'],
+ tabesugi:['{食|た}べすぎ','たべすぎ','과식, 너무 많이 먹음','동사'],
+ moshimoshi:['もしもし','もしもし','여보세요','인사'],
+ yakusoku:['{約束|やくそく}','やくそく','약속','표현'],
+ nandakedo:['なんだけど','なんだけど','~인데(말을 꺼낼 때)','표현'],
+ kyuuni:['{急|きゅう}に','きゅうに','갑자기','표현'],
+ youji:['{用事|ようじ}','ようじ','볼일','표현'],
+ dekichatte:['できちゃって','できちゃって','생겨 버려서','동사'],
+ ikenakunatta:['{行|い}けなくなった','いけなくなった','못 가게 됐다','동사'],
+ no_exp:['の','の','~거든(설명하는 말끝)','조사'],
+ sokka:['そっか','そっか','그렇구나','표현'],
+ raishuu:['{来週|らいしゅう}','らいしゅう','다음 주','시간'],
+ dou:['どう','どう','어때','표현'],
+ nara:['なら','なら','~라면','조사'],
+ futaritomo:['{二人|ふたり}とも','ふたりとも','둘 다','사람'],
+ denwa:['{電話|でんわ}','でんわ','전화','표현'],
+ nagasugi:['{長|なが}すぎ','ながすぎ','너무 길다','형용사']
+});
+EPS.push(
+ {id:'e7',lv:3,title:'{学校|がっこう}で',ko:'학교에서',panels:[
+  {bg:'school',c:[['ken',110,'happy'],['mina',300,'happy']],b:[
+   {s:'ken',x:3,y:3,t:'おはよう、ミナ。',ko:'안녕, 미나.',w:['ohayou']},
+   {s:'mina',x:54,y:12,t:'おはよう! {宿題|しゅくだい}、した?',ko:'안녕! 숙제 했어?',w:['ohayou','shukudai','shita']}]},
+  {bg:'school',c:[['ken',110,'sad'],['mina',300,'surp']],b:[
+   {s:'ken',x:3,y:3,t:'あっ…{忘|わす}れた。',ko:'앗… 잊어버렸어.',w:['a_','wasureta']},
+   {s:'mina',x:64,y:14,t:'えっ!',ko:'뭐!',w:['e_']}]},
+  {bg:'school',c:[['ken',110,'happy'],['mina',300,'normal']],b:[
+   {s:'ken',x:3,y:3,t:'ミナのノートを{見|み}てもいい?',ko:'미나 노트 봐도 돼?',w:['no','nooto','wo','mitemoii'],g:'〜てもいい?: ~해도 돼?'},
+   {s:'mina',x:62,y:16,t:'だめ!',ko:'안 돼!',w:['dame']}]},
+  {bg:'school',c:[['ken',110,'surp'],['pon',290,'happy']],b:[
+   {s:'pon',x:52,y:3,t:'ぼくが{手伝|てつだ}おうか?',ko:'내가 도와줄까?',w:['boku','ga','tetsudaouka'],g:'〜(よ)うか: ~할까? (내가 해 줄까 제안)'},
+   {s:'ken',x:3,y:14,t:'{猫|ねこ}にはむりだよ。',ko:'고양이한테는 무리야.',w:['neko','niha','muri','da','yo']}]}
+ ]},
+ {id:'e8',lv:3,title:'{雨|あめ}の{日|ひ}',ko:'비 오는 날',panels:[
+  {bg:'rain',c:[['mina',130,'surp'],['pon',290,'sad']],b:[
+   {s:'mina',x:3,y:3,t:'あ、{雨|あめ}だ。',ko:'아, 비다.',w:['a_','ame','da']},
+   {s:'pon',x:54,y:12,t:'ぼく、{雨|あめ}がきらい。',ko:'나 비 싫어.',w:['boku','ame','ga','kirai'],g:'〜がきらい: ~이 싫다 (〜がすき의 반대)'}]},
+  {bg:'rain',c:[['mina',200,'sad']],b:[
+   {s:'mina',x:3,y:4,t:'かさがない…。',ko:'우산이 없어….',w:['kasa','ga','nai']}]},
+  {bg:'rain',c:[['ken',110,'happy'],['mina',300,'surp']],b:[
+   {s:'ken',x:3,y:3,t:'これ、{使|つか}って。',ko:'이거 써.',w:['kore','tsukatte']},
+   {s:'mina',x:56,y:14,t:'でも、ケンは?',ko:'그럼 켄은?',w:['demo','wa']}]},
+  {bg:'rain',c:[['ken',120,'happy'],['pon',300,'happy']],b:[
+   {s:'ken',x:3,y:3,t:'{大丈夫|だいじょうぶ}。{走|はし}るから!',ko:'괜찮아. 뛰어갈 거니까!',w:['daijoubu','hashiru','kara']},
+   {s:'pon',x:58,y:16,t:'かっこいい…。',ko:'멋있다….',w:['kakkoii']}]}
+ ]},
+ {id:'e9',lv:4,title:'{買|か}い{物|もの}',ko:'옷 쇼핑',panels:[
+  {bg:'shop',c:[['clerk',300,'happy'],['mina',110,'normal']],b:[
+   {s:'clerk',x:44,y:3,t:'いらっしゃいませ。{何|なに}かお{探|さが}しですか。',ko:'어서 오세요. 뭐 찾으시는 거 있으세요?',w:['irasshaimase','nanika','osagashi','desu','ka']}]},
+  {bg:'shop',c:[['clerk',300,'normal'],['mina',110,'happy']],b:[
+   {s:'mina',x:3,y:4,t:'Tシャツを{探|さが}しています。',ko:'티셔츠를 찾고 있어요.',w:['tiishatsu','wo','sagashiteimasu'],g:'〜ています: ~하고 있어요 (지금 하는 중)'}]},
+  {bg:'shop',c:[['clerk',300,'happy'],['mina',110,'happy']],b:[
+   {s:'clerk',x:50,y:3,t:'こちらはいかがですか。',ko:'이건 어떠세요?',w:['kochira','wa','ikaga','desu','ka']},
+   {s:'mina',x:3,y:18,t:'かわいい! でも、ちょっと{大|おお}きいです。',ko:'귀여워요! 그런데 좀 커요.',w:['kawaii','demo','chotto','ookii','desu']}]},
+  {bg:'shop',c:[['clerk',300,'normal'],['mina',110,'normal']],b:[
+   {s:'clerk',x:46,y:3,t:'{小|ちい}さいサイズもありますよ。',ko:'작은 사이즈도 있어요.',w:['chiisai','saizu','mo','arimasu','yo']},
+   {s:'mina',x:3,y:20,t:'{着|き}てみてもいいですか。',ko:'입어 봐도 돼요?',w:['kitemitemoii','desu','ka'],g:'〜てみる: ~해 보다'}]},
+  {bg:'shop',c:[['mina',130,'happy'],['pon',290,'sad']],b:[
+   {s:'mina',x:3,y:3,t:'これにします!',ko:'이걸로 할게요!',w:['kore','nishimasu']},
+   {s:'pon',x:60,y:16,t:'ぼくのは?',ko:'내 건?',w:['boku','no','wa']}]}
+ ]},
+ {id:'e10',lv:4,title:'かぜの{日|ひ}',ko:'감기 걸린 날',panels:[
+  {bg:'home',c:[['mina',130,'sad'],['pon',290,'surp']],b:[
+   {s:'mina',x:3,y:3,t:'{頭|あたま}が{痛|いた}い…。',ko:'머리가 아파….',w:['atama','ga','itai']},
+   {s:'pon',x:58,y:12,t:'{大丈夫|だいじょうぶ}?',ko:'괜찮아?',w:['daijoubu']}]},
+  {bg:'home',c:[['mina',130,'sad'],['pon',290,'normal']],b:[
+   {s:'pon',x:58,y:3,t:'{熱|ねつ}がある?',ko:'열 있어?',w:['netsu','ga','aru']},
+   {s:'mina',x:3,y:14,t:'ちょっとある。{今日|きょう}は{学校|がっこう}を{休|やす}む。',ko:'조금 있어. 오늘은 학교 쉴래.',w:['chotto','aru','kyou','wa','gakkou','wo','yasumu']}]},
+  {bg:'home',c:[['mina',130,'normal'],['pon',290,'happy']],b:[
+   {s:'pon',x:46,y:3,t:'{薬|くすり}を{飲|の}んで、{寝|ね}てね。',ko:'약 먹고 자.',w:['kusuri','wo','nonde','nete','ne'],g:'약은 "먹다"가 아니라 飲む(마시다)를 써요'}]},
+  {bg:'home',c:[['mina',130,'happy'],['pon',290,'happy']],b:[
+   {s:'mina',x:3,y:3,t:'ありがとう、ポン。やさしいね。',ko:'고마워, 퐁. 다정하네.',w:['arigatou','yasashii','ne']},
+   {s:'pon',x:52,y:18,t:'…{治|なお}ったら、おやつね。',ko:'…나으면 간식 줘.',w:['naottara','oyatsu','ne'],g:'〜たら: ~하면'}]}
+ ]},
+ {id:'e11',lv:5,title:'{夏祭|なつまつ}り',ko:'여름 축제',panels:[
+  {bg:'fest',c:[['ken',110,'happy'],['mina',300,'happy']],b:[
+   {s:'ken',x:3,y:3,t:'{浴衣|ゆかた}、{似合|にあ}ってるね。',ko:'유카타 잘 어울리네.',w:['yukata','niatteru','ne']},
+   {s:'mina',x:50,y:16,t:'ありがとう。ケンもかっこいいよ。',ko:'고마워. 켄도 멋있어.',w:['arigatou','mo','kakkoii','yo']}]},
+  {bg:'fest',c:[['pon',120,'happy'],['ken',300,'normal']],b:[
+   {s:'pon',x:3,y:3,t:'{金魚|きんぎょ}すくいがやりたい!',ko:'금붕어 건지기 하고 싶어!',w:['kingyosukui','ga','yaritai']},
+   {s:'ken',x:48,y:18,t:'{猫|ねこ}がやったら、{食|た}べちゃうでしょ。',ko:'고양이가 하면 먹어 버리잖아.',w:['neko','ga','yattara','tabechau','desho'],g:'〜ちゃう: ~해 버리다 (말할 때 줄인 꼴)'}]},
+  {bg:'fest',c:[['mina',130,'happy'],['ken',290,'happy']],b:[
+   {s:'mina',x:3,y:3,t:'わあ、{花火|はなび}がきれい!',ko:'와, 불꽃놀이 예쁘다!',w:['waa','hanabi','ga','kirei']},
+   {s:'ken',x:50,y:16,t:'{来年|らいねん}も、いっしょに{来|こ}よう。',ko:'내년에도 같이 오자.',w:['rainen','mo','issho','koyou'],g:'〜よう: ~하자 (권유)'}]},
+  {bg:'fest',c:[['pon',120,'happy'],['mina',290,'surp']],b:[
+   {s:'pon',x:3,y:3,t:'たこ{焼|や}き、もう{一|ひと}つ{買|か}ってもいい?',ko:'다코야키 하나 더 사도 돼?',w:['takoyaki','mou','hitotsu','kattemoii']},
+   {s:'mina',x:54,y:18,t:'{食|た}べすぎだよ!',ko:'너무 많이 먹었어!',w:['tabesugi','da','yo'],g:'〜すぎ: 너무 ~함'}]}
+ ]},
+ {id:'e12',lv:5,title:'{電話|でんわ}',ko:'전화 통화',panels:[
+  {bg:'home',c:[['mina',200,'normal']],b:[
+   {s:'mina',x:3,y:3,t:'もしもし、ケン? {明日|あした}の{約束|やくそく}なんだけど…。',ko:'여보세요, 켄? 내일 약속 말인데….',w:['moshimoshi','ashita','no','yakusoku','nandakedo']}]},
+  {bg:'home',c:[['mina',200,'sad']],b:[
+   {s:'mina',x:3,y:3,t:'{急|きゅう}に{用事|ようじ}ができちゃって、{行|い}けなくなったの。',ko:'갑자기 볼일이 생겨서 못 가게 됐어.',w:['kyuuni','youji','ga','dekichatte','ikenakunatta','no_exp'],g:'〜なくなった: ~할 수 없게 됐다'}]},
+  {bg:'cafe',c:[['ken',200,'normal']],b:[
+   {s:'ken',x:3,y:3,t:'そっか。じゃあ、{来週|らいしゅう}はどう?',ko:'그렇구나. 그럼 다음 주는 어때?',w:['sokka','jaa','raishuu','wa','dou']}]},
+  {bg:'home',c:[['mina',130,'happy'],['pon',300,'sad']],b:[
+   {s:'mina',x:3,y:3,t:'{来週|らいしゅう}なら{大丈夫|だいじょうぶ}!',ko:'다음 주라면 괜찮아!',w:['raishuu','nara','daijoubu']},
+   {s:'pon',x:48,y:18,t:'{二人|ふたり}とも、{電話|でんわ}{長|なが}すぎ…。',ko:'둘 다 통화가 너무 길어….',w:['futaritomo','denwa','nagasugi']}]}
+ ]}
+);
+
 </script>
 <script>
 // ===== 만화 그림 (SVG 코드로 직접 그림) =====
@@ -458,6 +617,11 @@ const BG={
   street:()=>`<rect width="400" height="340" fill="#bfe6ff"/><rect x="10" y="60" width="90" height="200" fill="#e9e2d0" stroke="${INK}" stroke-width="3"/><rect x="110" y="100" width="70" height="160" fill="#ffd6a5" stroke="${INK}" stroke-width="3"/><rect x="300" y="40" width="90" height="220" fill="#d0d7e8" stroke="${INK}" stroke-width="3"/>${[80,120,160,200].map(y=>`<rect x="25" y="${y}" width="18" height="18" fill="#8fd8ff" stroke="${INK}" stroke-width="2"/><rect x="65" y="${y}" width="18" height="18" fill="#8fd8ff" stroke="${INK}" stroke-width="2"/><rect x="320" y="${y-20}" width="18" height="18" fill="#8fd8ff" stroke="${INK}" stroke-width="2"/><rect x="355" y="${y-20}" width="18" height="18" fill="#8fd8ff" stroke="${INK}" stroke-width="2"/>`).join('')}<rect x="0" y="260" width="400" height="80" fill="#9aa1ad"/><path d="M0,300 H400" stroke="#fff" stroke-width="6" stroke-dasharray="30 20"/><rect x="200" y="120" width="8" height="140" fill="#555"/><path d="M190,110 h60 l14,14 l-14,14 h-60z" fill="#2f6bff" stroke="${INK}" stroke-width="3"/><text x="222" y="130" font-size="16" fill="#fff" text-anchor="middle" font-weight="800">駅 →</text>`,
   station:()=>`<rect width="400" height="340" fill="#e7ecf3"/><rect x="0" y="0" width="400" height="70" fill="#23395d"/><text x="200" y="46" font-size="30" font-weight="800" fill="#fff" text-anchor="middle" letter-spacing="8">駅</text><circle cx="340" cy="120" r="30" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M340,120 V100 M340,120 L355,124" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><rect x="20" y="100" width="120" height="60" fill="#111" stroke="${INK}" stroke-width="3"/><text x="32" y="124" font-size="14" fill="#ffd23f">15:10 東京</text><text x="32" y="148" font-size="14" fill="#ffd23f">15:25 新宿</text><rect x="0" y="262" width="400" height="78" fill="#c3c9d4"/><path d="M0,262 H400" stroke="#ffd23f" stroke-width="8"/>`,
   resto:()=>`<rect width="400" height="340" fill="#fff1e0"/><rect x="0" y="0" width="400" height="60" fill="#c0392b"/>${[0,1,2,3,4].map(i=>`<rect x="${i*82+6}" y="0" width="74" height="80" fill="#1f3c88" stroke="${INK}" stroke-width="2"/>`).join('')}<text x="47" y="50" font-size="26" fill="#fff" text-anchor="middle" font-weight="800">ら</text><text x="129" y="50" font-size="26" fill="#fff" text-anchor="middle" font-weight="800">ー</text><text x="211" y="50" font-size="26" fill="#fff" text-anchor="middle" font-weight="800">め</text><text x="293" y="50" font-size="26" fill="#fff" text-anchor="middle" font-weight="800">ん</text><rect x="0" y="282" width="400" height="58" fill="#b5764a" stroke="${INK}" stroke-width="3"/>`,
+  school:()=>`<rect width="400" height="340" fill="#f6efe2"/><rect x="40" y="24" width="220" height="110" fill="#1f5a3a" stroke="#8a5a3c" stroke-width="8"/><text x="60" y="66" font-size="22" fill="#fff" font-weight="800">しゅくだい</text><path d="M60,90 h120 M60,110 h80" stroke="#fff" stroke-width="3" opacity=".7"/><rect x="290" y="30" width="90" height="120" fill="#8fd8ff" stroke="${INK}" stroke-width="4"/><path d="M335,30 V150" stroke="${INK}" stroke-width="3"/><rect x="0" y="292" width="400" height="48" fill="#c79a6b" stroke="${INK}" stroke-width="3"/>`,
+  rain:()=>`<rect width="400" height="340" fill="#7d8aa0"/><rect x="10" y="70" width="100" height="190" fill="#9aa4b6" stroke="${INK}" stroke-width="3"/><rect x="300" y="50" width="90" height="210" fill="#a8b0c0" stroke="${INK}" stroke-width="3"/><rect x="0" y="260" width="400" height="80" fill="#5d6675"/><ellipse cx="200" cy="310" rx="60" ry="8" fill="#8fd8ff" opacity=".5"/>${[...Array(40)].map((_,i)=>`<path d="M${(i*53)%400},${(i*37)%300} l-6,18" stroke="#dff3ff" stroke-width="2.5" stroke-linecap="round"/>`).join('')}<path d="M0,20 q40,-20 80,0 q40,-20 80,0 q40,-20 80,0 q40,-20 80,0 q40,-20 80,0 V0 H0Z" fill="#5d6675"/>`,
+  shop:()=>`<rect width="400" height="340" fill="#ffeef2"/><path d="M20,40 H380" stroke="#555" stroke-width="5"/>${[40,110,180,250,320].map((x,i)=>`<path d="M${x},40 l-22,22 v70 h44 v-70z" fill="${['#ff5a5f','#2f6bff','#ffd23f','#18a058','#8a5cd6'][i]}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`).join('')}<rect x="0" y="282" width="400" height="58" fill="#e9c7d0"/>`,
+  home:()=>`<rect width="400" height="340" fill="#fff6e8"/><rect x="40" y="40" width="120" height="90" fill="#8fd8ff" stroke="${INK}" stroke-width="4"/><path d="M100,40 V130 M40,85 H160" stroke="${INK}" stroke-width="3"/><path d="M30,36 h140 v20 h-140z" fill="#ff9fb0" stroke="${INK}" stroke-width="3"/><rect x="270" y="60" width="90" height="70" rx="6" fill="#ffd23f" stroke="${INK}" stroke-width="3"/><rect x="0" y="270" width="400" height="70" fill="#c9a77c" stroke="${INK}" stroke-width="3"/><rect x="230" y="250" width="160" height="40" rx="10" fill="#fff" stroke="${INK}" stroke-width="3"/>`,
+  fest:()=>`<rect width="400" height="340" fill="#1b1f4a"/>${[[80,60,'#ff5a5f'],[300,50,'#ffd23f'],[200,90,'#8fd8ff']].map(([x,y,c])=>[...Array(12)].map((_,i)=>`<path d="M${x},${y} l${Math.round(Math.cos(i/12*6.283)*34)},${Math.round(Math.sin(i/12*6.283)*34)}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`).join('')).join('')}<path d="M0,150 Q200,120 400,150" stroke="#555" stroke-width="2" fill="none"/>${[30,90,150,210,270,330,390].map((x,i)=>`<ellipse cx="${x}" cy="${148-Math.round(Math.sin(i/6*3.14)*24)}" rx="12" ry="16" fill="#ff7a1a" stroke="${INK}" stroke-width="2"/>`).join('')}<rect x="0" y="270" width="400" height="70" fill="#3a2f5a"/>`,
   cafe:()=>`<rect width="400" height="340" fill="#fdf6ec"/><rect x="120" y="30" width="160" height="110" fill="#8fd8ff" stroke="${INK}" stroke-width="4"/><path d="M200,30 V140 M120,85 H280" stroke="${INK}" stroke-width="3"/><circle cx="60" cy="120" r="20" fill="#2fae55" stroke="${INK}" stroke-width="3"/><rect x="48" y="138" width="24" height="28" fill="#c0392b" stroke="${INK}" stroke-width="3"/><rect x="0" y="286" width="400" height="54" fill="#8a5a3c" stroke="${INK}" stroke-width="3"/>`
 };
 function drawPanel(p){
@@ -604,12 +768,27 @@ function setTab(t){tab=t;sub=null;if(location.hash!=='#'+t)history.replaceState(
 function go(s){sub=s;render();scrollTo(0,0)}
 function back(){sub=null;render();scrollTo(0,0)}
 function nav(){$('#tabs').innerHTML=TABS.map(([k,n])=>`<a href="#${k}" data-a="tab" data-t="${k}" ${k===tab?'aria-current="page"':''}>${ICON[k]}${n}</a>`).join('')}
+function layoutBubbles(){
+  document.querySelectorAll('.panel').forEach(pn=>{
+    const bs=[...pn.querySelectorAll('.bub')];bs.forEach(b=>b.style.marginTop='');
+    const P=pn.getBoundingClientRect();
+    for(let i=1;i<bs.length;i++){
+      const c=bs[i].getBoundingClientRect();
+      for(let j=0;j<i;j++){const a=bs[j].getBoundingClientRect();
+        const ix=Math.min(a.right,c.right)-Math.max(a.left,c.left),iy=Math.min(a.bottom,c.bottom)-Math.max(a.top,c.top);
+        if(ix>0&&iy>-4){bs[i].style.marginTop=(a.bottom-c.top+8)+'px'}}
+    }
+  });
+}
+addEventListener('resize',()=>{clearTimeout(window.__lb);window.__lb=setTimeout(layoutBubbles,150)});
+try{document.fonts&&document.fonts.ready.then(layoutBubbles)}catch(e){}
 function render(){
   document.body.classList.toggle('nofuri',!S.set.furi);
   nav();hdr();
   const m=$('#main');
   m.innerHTML=sub?SUB[sub.v](sub):VIEW[tab]();
   if(sub&&sub.after)sub.after();
+  if(sub&&sub.v==='reader')layoutBubbles();
 }
 const backBtn=(t='뒤로')=>`<button class="btn sec sm" data-a="back">← ${t}</button>`;
 const spkBtn=(t,who='',slow='')=>`<button class="ib" data-a="say" data-t="${esc(t)}" data-who="${who}" data-slow="${slow}" aria-label="듣기">${ICON.spk}</button>`;
